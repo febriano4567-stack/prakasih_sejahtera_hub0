@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prakasih Sejahtera Hub — Global Workforce Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#030d1e;
+  --navy2:#061428;
+  --navy3:#0a1f3d;
+  --card:#0b1d38;
+  --accent:#1e7fcb;
+  --accent2:#00c9ff;
+  --gold:#e8b84b;
+  --gold2:#ffd700;
+  --white:#f0f6ff;
+  --text:#a8c0d8;
+  --green:#10b981;
+  --green2:#34d399;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Arial', sans-serif; /* Replace with a more neutral font */
+  color: #333; /* Neutral text color */
+  background: #f9f9f9; /* Light background for better readability */
+}
+
+/* ===== NAVBAR ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 4rem;
+  background: #ffffff; /* White background for a clean look */
+  border-bottom: 1px solid #ddd; /* Subtle border */
+}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-icon{
+  width:32px;height:32px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;font-weight:800;color:#fff;
+  /* Adjust logo size */
+  img {
+    width: 40px; /* Reduce size to fit grid */
+    height: 40px; /* Maintain aspect ratio */
+    object-fit: cover; /* Ensure proper scaling */
+  }
+}
+.logo-text{font-size:14px;font-weight:700;color:var(--white);line-height:1.2;}
+.logo-text span{display:block;font-size:10px;font-weight:400;color:var(--accent2);letter-spacing:1.5px;text-transform:uppercase;}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{color:var(--text);text-decoration:none;font-size:13px;font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:var(--accent2);}
+.nav-cta{display:flex;gap:10px;}
+.btn-out{
+  padding:8px 18px;border-radius:8px;border:1px solid var(--accent);
+  color:var(--accent2);background:transparent;
+  font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;
+}
+.btn-out:hover{background:rgba(30,127,203,0.12);}
+.btn-sol{
+  padding:8px 18px;border-radius:8px;background:var(--accent);
+  color:#fff;border:none;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;
+}
+.btn-sol:hover{background:var(--accent2);color:var(--navy);}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:6rem 4rem 4rem;position:relative;overflow:hidden;
+  background: #e9ecef; /* Light gray background */
+  color: #212529; /* Darker text for contrast */
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 65% 50%,rgba(30,127,203,0.10) 0%,transparent 70%),
+    radial-gradient(ellipse 30% 40% at 10% 80%,rgba(0,201,255,0.05) 0%,transparent 60%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(30,127,203,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(30,127,203,0.04) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.hero-content{position:relative;z-index:2;max-width:600px;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:100px;
+  border:1px solid rgba(232,184,75,0.4);
+  background:rgba(232,184,75,0.08);
+  font-size:12px;font-weight:600;color:var(--gold);
+  letter-spacing:0.5px;margin-bottom:1.5rem;
+}
+.hero-badge span{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--gold);animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.5;transform:scale(1.4)}
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size: clamp(2.2rem,4vw,3rem);
+  font-weight:800;line-height:1.15;
+  color:#fff;margin-bottom:1.2rem;
+  font-size: 2.5rem; /* Adjusted for better readability */
+  color: #007bff; /* Professional accent color */
+}
+.hero h1 .acc{
+  background:linear-gradient(90deg,var(--accent2),var(--gold));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-desc{font-size:15px;line-height:1.8;color:var(--text);margin-bottom:0.4rem;}
+.hero-desc-en{
+  font-size:13px;line-height:1.7;
+  color:rgba(168,192,216,0.55);
+  font-style:italic;margin-bottom:2rem;
+}
+.hero-desc-en{font-size:12px;color:rgba(168,192,216,.4);font-style:italic;line-height:1.6;margin-bottom:1.5rem;}
+
+/* Search Bar */
+.search-bar{
+  background:rgba(11,29,56,0.9);
+  border:1px solid rgba(30,127,203,0.25);
+  border-radius:14px;padding:1rem;margin-bottom:2rem;
+}
+.search-label{
+  font-size:11px;color:var(--text);
+  letter-spacing:0.5px;margin-bottom:10px;
+  font-weight:600;text-transform:uppercase;
+}
+.search-row{display:flex;gap:8px;flex-wrap:wrap;}
+.search-input{
+  flex:1;min-width:160px;
+  padding:10px 14px;border-radius:8px;
+  background:rgba(3,13,30,0.8);
+  border:1px solid rgba(30,127,203,0.2);
+  color:var(--white);font-family:inherit;font-size:13px;outline:none;
+}
+.search-input::placeholder{color:rgba(168,192,216,0.4);}
+.search-select{
+  padding:10px 14px;border-radius:8px;
+  background:rgba(3,13,30,0.8);
+  border:1px solid rgba(30,127,203,0.2);
+  color:var(--white);font-family:inherit;font-size:13px;
+  outline:none;cursor:pointer;
+}
+.search-btn{
+  padding:10px 20px;border-radius:8px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;border:none;font-family:inherit;
+  font-size:13px;font-weight:700;cursor:pointer;
+  white-space:nowrap;transition:opacity .2s;
+}
+.search-btn:hover{opacity:.85;}
+
+/* Hero Tags */
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2rem;}
+.hero-tag{
+  padding:4px 12px;border-radius:100px;
+  font-size:11px;font-weight:600;
+  background:rgba(30,127,203,0.10);
+  border:1px solid rgba(30,127,203,0.2);
+  color:var(--accent2);cursor:pointer;transition:all .2s;
+}
+.hero-tag:hover{background:rgba(30,127,203,0.2);}
+
+/* Hero Stats */
+.hero-stats{display:flex;gap:2rem;flex-wrap:wrap;}
+.stat{border-left:2px solid rgba(30,127,203,0.3);padding-left:1rem;}
+.stat-num{
+  font-size:1.5rem;font-weight:800;
+  background:linear-gradient(90deg,#fff,var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-label{font-size:11px;color:var(--text);}
+
+/* Floating Job Cards */
+.jobs-preview{
+  position:absolute;right:3rem;top:50%;transform:translateY(-50%);
+  z-index:2;display:flex;flex-direction:column;gap:12px;width:280px;
+}
+.job-card-mini{
+  background: #ffffff; /* White background for cards */
+  border: 1px solid #ddd; /* Subtle border */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Soft shadow */
+  border-radius:14px;
+  backdrop-filter:blur(12px);
+  transition:border-color .2s,transform .2s;
+}
+.job-card-mini:hover{border-color:rgba(30,127,203,0.4);transform:translateX(-4px);}
+.job-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.job-flag{font-size:18px;}
+.job-type-badge{padding:3px 8px;border-radius:100px;font-size:10px;font-weight:700;}
+.badge-formal{background:rgba(30,127,203,0.15);color:var(--accent2);border:1px solid rgba(30,127,203,0.25);}
+.badge-informal{background:rgba(232,184,75,0.12);color:var(--gold);border:1px solid rgba(232,184,75,0.25);}
+.job-title{font-size:13px;font-weight:700;color:var(--white);margin-bottom:3px;}
+.job-country{font-size:11px;color:var(--text);margin-bottom:6px;}
+.job-footer{display:flex;justify-content:space-between;align-items:center;}
+.job-salary{font-size:12px;font-weight:700;color:var(--green2);}
+.job-new{font-size:10px;color:var(--gold);font-weight:600;}
+
+/* ===== ENTITIES SECTION ===== */
+.entities{padding:5rem 4rem;}
+.section-tag{
+  font-size:11px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--accent2);margin-bottom:.5rem;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,3vw,2.3rem);
+  font-weight:800;color:#fff;margin-bottom:.75rem;
+}
+.section-sub{
+  font-size:14px;color:var(--text);
+  max-width:520px;margin-bottom:3rem;line-height:1.7;
+}
+.ent-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.ent-card{
+  border-radius:20px;overflow:hidden;
+  border:1px solid rgba(30,127,203,0.12);
+  position:relative;cursor:pointer;
+  transition:transform .3s,border-color .3s;
+}
+.ent-card:hover{transform:translateY(-4px);}
+.ent-card.lpk{background:linear-gradient(145deg,#060f22,#0c2040);}
+.ent-card.lpk:hover{border-color:rgba(30,127,203,0.35);}
+.ent-card.pt{background:linear-gradient(145deg,#060f1a,#0c1f2e);}
+.ent-card.pt:hover{border-color:rgba(16,185,129,0.35);}
+.ent-inner{padding:2.5rem;}
+.ent-badge{
+  display:inline-block;padding:4px 12px;border-radius:100px;
+  font-size:10px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;margin-bottom:1.2rem;
+}
+.lpk .ent-badge{background:rgba(30,127,203,0.12);color:var(--accent2);border:1px solid rgba(30,127,203,0.25);}
+.pt .ent-badge{background:rgba(16,185,129,0.10);color:var(--green2);border:1px solid rgba(16,185,129,0.22);}
+.ent-icon{font-size:2rem;margin-bottom:1rem;display:block;}
+.ent-title{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:800;color:#fff;margin-bottom:.3rem;}
+.ent-sub{font-size:12px;color:var(--text);margin-bottom:1rem;}
+.ent-desc{font-size:13px;color:rgba(168,192,216,.8);line-height:1.7;margin-bottom:.4rem;}
+.ent-desc-en{font-size:12px;color:rgba(168,192,216,.4);font-style:italic;line-height:1.6;margin-bottom:1.5rem;}
+.ent-feats{display:flex;flex-direction:column;gap:8px;margin-bottom:1.5rem;}
+.feat{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--text);}
+.feat-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.lpk .feat-dot{background:var(--accent2);}
+.pt .feat-dot{background:var(--green2);}
+.ent-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:700;text-decoration:none;
+  padding:9px 18px;border-radius:8px;border:none;
+  font-family:inherit;cursor:pointer;transition:all .2s;
+}
+.lpk .ent-btn{background:rgba(30,127,203,0.12);color:var(--accent2);border:1px solid rgba(30,127,203,0.22);}
+.lpk .ent-btn:hover{background:rgba(30,127,203,0.22);}
+.pt .ent-btn{background:rgba(16,185,129,0.10);color:var(--green2);border:1px solid rgba(16,185,129,0.20);}
+.pt .ent-btn:hover{background:rgba(16,185,129,0.18);}
+.ent-deco{position:absolute;right:-20px;bottom:-20px;width:120px;height:120px;border-radius:50%;opacity:.05;}
+.lpk .ent-deco{background:var(--accent2);}
+.pt .ent-deco{background:var(--green2);}
+
+/* ===== JOB TYPES ===== */
+.jobtypes{padding:4rem 4rem;background:rgba(6,20,40,.35);}
+.jt-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:2.5rem;}
+.jt-card{
+  border-radius:16px;padding:2rem;
+  border:1px solid rgba(30,127,203,0.12);
+  background:var(--card);position:relative;overflow:hidden;
+}
+.jt-card.informal{border-left:3px solid var(--gold);}
+.jt-card.formal{border-left:3px solid var(--accent2);}
+.jt-top{display:flex;align-items:center;gap:12px;margin-bottom:1rem;}
+.jt-icon{font-size:1.8rem;}
+.jt-label{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;}
+.informal .jt-label{color:var(--gold);}
+.formal .jt-label{color:var(--accent2);}
+.jt-title{font-size:1.1rem;font-weight:800;color:#fff;}
+.jt-desc{font-size:13px;color:var(--text);line-height:1.7;margin-bottom:1.2rem;}
+.jt-examples{display:flex;flex-wrap:wrap;gap:6px;}
+.jt-tag{padding:4px 10px;border-radius:100px;font-size:11px;font-weight:600;}
+.informal .jt-tag{background:rgba(232,184,75,0.10);color:var(--gold);border:1px solid rgba(232,184,75,.20);}
+.formal .jt-tag{background:rgba(30,127,203,0.10);color:var(--accent2);border:1px solid rgba(30,127,203,.20);}
+.jt-countries{margin-top:1rem;}
+.jt-countries-label{
+  font-size:10px;color:var(--text);
+  font-weight:600;text-transform:uppercase;
+  letter-spacing:.5px;margin-bottom:6px;
+}
+.jt-flags{display:flex;gap:6px;font-size:1.4rem;}
+
+/* ===== LOWONGAN TERBARU ===== */
+.lowongan{padding:5rem 4rem;}
+.low-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem;}
+.low-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.low-card{
+  background:var(--card);
+  border:1px solid rgba(30,127,203,0.12);
+  border-radius:16px;padding:1.25rem;
+  transition:border-color .25s,transform .25s;cursor:pointer;
+}
+.low-card:hover{border-color:rgba(30,127,203,0.35);transform:translateY(-3px);}
+.low-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.low-flag-country{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text);}
+.low-flag{font-size:1.4rem;}
+.low-type{padding:3px 8px;border-radius:100px;font-size:10px;font-weight:700;}
+.low-type.f{background:rgba(30,127,203,0.12);color:var(--accent2);border:1px solid rgba(30,127,203,.20);}
+.low-type.i{background:rgba(232,184,75,0.10);color:var(--gold);border:1px solid rgba(232,184,75,.20);}
+.low-job{font-size:14px;font-weight:700;color:var(--white);margin-bottom:4px;}
+.low-company{font-size:12px;color:var(--text);margin-bottom:12px;}
+.low-details{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+.low-det{font-size:11px;color:var(--text);display:flex;align-items:center;gap:4px;}
+.low-salary{
+  font-size:13px;font-weight:700;color:var(--green2);
+  border-top:1px solid rgba(30,127,203,0.10);
+  padding-top:10px;display:flex;justify-content:space-between;align-items:center;
+}
+.low-apply{
+  font-size:11px;font-weight:700;color:var(--accent2);
+  background:rgba(30,127,203,0.10);
+  border:1px solid rgba(30,127,203,0.20);
+  padding:4px 10px;border-radius:6px;
+  cursor:pointer;font-family:inherit;transition:all .2s;
+}
+.low-apply:hover{background:rgba(30,127,203,0.20);}
+.view-all{
+  font-size:13px;font-weight:700;color:var(--accent2);
+  background:rgba(30,127,203,0.08);
+  border:1px solid rgba(30,127,203,0.20);
+  padding:10px 20px;border-radius:8px;
+  cursor:pointer;font-family:inherit;transition:all .2s;
+}
+.view-all:hover{background:rgba(30,127,203,0.16);}
+
+/* ===== FLOW ===== */
+.flow{padding:5rem 4rem;background:rgba(6,20,40,.35);}
+.flow-steps{display:flex;align-items:flex-start;gap:0;margin-top:2.5rem;overflow-x:auto;padding-bottom:1rem;}
+.step{
+  flex:1;min-width:120px;
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;padding:0 .75rem;position:relative;
+}
+.step:not(:last-child)::after{
+  content:'';position:absolute;top:26px;left:58%;right:-42%;
+  height:2px;
+  background:linear-gradient(90deg,rgba(30,127,203,0.4),rgba(30,127,203,0.08));
+}
+.step-num{
+  width:52px;height:52px;border-radius:50%;
+  background:var(--card);border:2px solid rgba(30,127,203,0.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;margin-bottom:10px;position:relative;z-index:1;
+  transition:border-color .3s;
+}
+.step:hover .step-num{border-color:var(--accent2);}
+.step-label{font-size:12px;font-weight:700;color:var(--white);margin-bottom:3px;}
+.step-desc{font-size:11px;color:var(--text);line-height:1.5;}
+
+/* ===== CTA ===== */
+.cta-section{
+  margin:0 4rem 5rem;border-radius:24px;padding:4rem;
+  background:linear-gradient(135deg,rgba(15,52,96,.9),rgba(6,14,28,.95));
+  border:1px solid rgba(30,127,203,0.18);
+  text-align:center;position:relative;overflow:hidden;
+}
+.cta-section::before{
+  content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(30,127,203,0.07) 0%,transparent 70%);
+}
+.cta-section h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.7rem,3vw,2.3rem);font-weight:800;
+  color:#fff;margin-bottom:.75rem;position:relative;
+}
+.cta-section p{font-size:14px;color:var(--text);margin-bottom:.4rem;position:relative;}
+.cta-section p.en{font-size:12px;color:rgba(168,192,216,.45);font-style:italic;margin-bottom:2rem;}
+.cta-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;position:relative;}
+.btn-prim{
+  padding:12px 28px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;border:none;font-family:inherit;
+  font-size:14px;font-weight:700;cursor:pointer;transition:all .25s;
+}
+.btn-prim:hover{transform:translateY(-2px);opacity:.9;}
+.btn-sec{
+  padding:12px 28px;border-radius:10px;
+  border:1px solid rgba(232,184,75,.45);
+  background:rgba(232,184,75,.06);color:var(--gold);
+  font-family:inherit;font-size:14px;font-weight:700;
+  cursor:pointer;transition:all .25s;
+}
+.btn-sec:hover{background:rgba(232,184,75,.12);transform:translateY(-2px);}
+
+/* ===== FOOTER ===== */
+footer{padding:3rem 4rem 2rem;border-top:1px solid rgba(30,127,203,0.10);}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2rem;}
+.foot-brand p{font-size:13px;color:var(--text);line-height:1.7;margin-top:.8rem;max-width:220px;}
+.foot-col h4{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--white);margin-bottom:.8rem;}
+.foot-col a{display:block;font-size:13px;color:var(--text);text-decoration:none;margin-bottom:7px;transition:color .2s;}
+.foot-col a:hover{color:var(--accent2);}
+.foot-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:1.5rem;border-top:1px solid rgba(30,127,203,0.08);
+  font-size:12px;color:rgba(168,192,216,.4);flex-wrap:wrap;gap:.5rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  nav{padding:1rem 2rem;}
+  .nav-links{display:none;}
+  .hero{padding:6rem 2rem 4rem;flex-direction:column;}
+  .jobs-preview{position:static;transform:none;width:100%;flex-direction:row;overflow-x:auto;margin-top:2rem;}
+  .job-card-mini{min-width:220px;}
+  .entities{padding:4rem 2rem;}
+  .ent-grid{grid-template-columns:1fr;}
+  .jobtypes{padding:3rem 2rem;}
+  .jt-grid{grid-template-columns:1fr;}
+  .lowongan{padding:4rem 2rem;}
+  .low-grid{grid-template-columns:1fr 1fr;}
+  .flow{padding:4rem 2rem;}
+  .cta-section{margin:0 2rem 4rem;padding:3rem 2rem;}
+  footer{padding:3rem 2rem 2rem;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:640px){
+  .low-grid{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:1rem;}
+  .search-row{flex-direction:column;}
+  .search-input,.search-select,.search-btn{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon"><img src="Assets/Image/Logo1.jpg" alt="Logo"></div>
+    <div class="logo-text">
+      Prakasih Sejahtera Hub
+      <span>Global Workforce Platform</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Beranda</a></li>
+    <li><a href="#lowongan">Lowongan Luar Negeri</a></li>
+    <li><a href="#lpk">Program LPK</a></li>
+    <li><a href="#about">Tentang Kami</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+  <div class="nav-cta">
+    <button class="btn-out">Masuk</button>
+    <button class="btn-sol">Daftar Sekarang</button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span></span>Platform Kerja Luar Negeri &amp; Pelatihan Resmi
+    </div>
+    <h1>Raih Karier <span class="acc">Global</span> dari Indonesia</h1>
+    <p class="hero-desc">Temukan lowongan kerja luar negeri formal &amp; informal terpercaya. Siapkan dirimu dengan pelatihan bersertifikat dari LPK kami.</p>
+    <p class="hero-desc-en">Find trusted formal &amp; informal overseas job opportunities. Prepare yourself with certified training from our LPK.</p>
+
+    <div class="search-bar">
+      <div class="search-label">🔍 Cari Lowongan Kerja Luar Negeri</div>
+      <div class="search-row">
+        <input class="search-input" type="text" placeholder="Jabatan / bidang kerja...">
+        <select class="search-select">
+          <option>Semua Negara</option>
+          <option>🇯🇵 Hongkong</option>
+          <option>🇰🇷 Korea</option>
+          <option>🇸🇦 Singapore</option>
+          <option>🇹🇼 Taiwan</option>
+          <option>🇲🇾 Malaysia</option>
+          <option>🇦🇪 UAE</option>
+        </select>
+        <select class="search-select">
+          <option>Semua Tipe</option>
+          <option>Formal</option>
+          <option>Informal</option>
+        </select>
+        <button class="search-btn">Cari →</button>
+      </div>
+    </div>
+
+    <div class="hero-tags">
+      <span class="hero-tag">🏭 Manufaktur Jepang</span>
+      <span class="hero-tag">🏠 Caregiver Korea</span>
+      <span class="hero-tag">🏗️ Konstruksi UAE</span>
+      <span class="hero-tag">🧑‍⚕️ Perawat Taiwan</span>
+      <span class="hero-tag">🍽️ Hospitality Malaysia</span>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">1.200+</div>
+        <div class="stat-label">Lowongan Aktif</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Negara Tujuan</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2.000+</div>
+        <div class="stat-label">Alumni Ditempatkan</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Job Cards -->
+  <div class="jobs-preview">
+    <div class="job-card-mini">
+      <div class="job-card-top">
+        <span class="job-flag">🇯🇵</span>
+        <span class="job-type-badge badge-formal">Formal</span>
+      </div>
+      <div class="job-title">Operator Manufaktur</div>
+      <div class="job-country">Aichi Prefecture, Jepang</div>
+      <div class="job-footer">
+        <span class="job-salary">¥180,000/bln</span>
+        <span class="job-new">🔴 Baru</span>
+      </div>
+    </div>
+    <div class="job-card-mini">
+      <div class="job-card-top">
+        <span class="job-flag">🇰🇷</span>
+        <span class="job-type-badge badge-informal">Informal</span>
+      </div>
+      <div class="job-title">Caregiver Lansia</div>
+      <div class="job-country">Seoul, Korea Selatan</div>
+      <div class="job-footer">
+        <span class="job-salary">₩2.500.000/bln</span>
+        <span class="job-new">🔴 Baru</span>
+      </div>
+    </div>
+    <div class="job-card-mini">
+      <div class="job-card-top">
+        <span class="job-flag">🇸🇦</span>
+        <span class="job-type-badge badge-informal">Informal</span>
+      </div>
+      <div class="job-title">Asisten Rumah Tangga</div>
+      <div class="job-country">Riyadh, Arab Saudi</div>
+      <div class="job-footer">
+        <span class="job-salary">SAR 800/bln</span>
+        <span class="job-new">5 slot</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TWO ENTITIES ===== -->
+<section class="entities">
+  <div class="section-tag">Dua Layanan Utama Platform</div>
+  <div class="section-title">Satu Platform, Dua Jalur Sukses</div>
+  <div class="section-sub">PT Penempatan membuka akses lowongan luar negeri, LPK mempersiapkan kompetensimu. Keduanya terintegrasi untuk hasil terbaik.</div>
+  <div class="ent-grid">
+
+    <!-- PT Penempatan -->
+    <div class="ent-card pt">
+      <div class="ent-inner">
+        <div class="ent-badge">🌐 PT Penempatan Tenaga Kerja</div>
+        <span class="ent-icon">✈️</span>
+        <div class="ent-title">Lowongan Kerja Luar Negeri</div>
+        <div class="ent-sub">Formal &amp; Informal — Resmi Terdaftar Kemnaker RI</div>
+        <p class="ent-desc">PT Penempatan kami membuka dan mengelola lowongan kerja ke luar negeri secara resmi. Mulai dari sektor formal seperti manufaktur dan hospitality, hingga informal seperti caregiver dan asisten rumah tangga.</p>
+        <p class="ent-desc-en">Our placement company officially manages overseas job openings — from formal sectors like manufacturing to informal roles like caregiving and household assistance.</p>
+        <div class="ent-feats">
+          <div class="feat"><div class="feat-dot"></div>Lowongan Formal: Manufaktur, Konstruksi, Perhotelan, Perawat</div>
+          <div class="feat"><div class="feat-dot"></div>Lowongan Informal: Caregiver, Asisten Rumah Tangga (ART)</div>
+          <div class="feat"><div class="feat-dot"></div>Pengurusan Visa, Kontrak Kerja &amp; Asuransi TKI</div>
+          <div class="feat"><div class="feat-dot"></div>Pendampingan mulai seleksi hingga keberangkatan</div>
+        </div>
+        <button class="ent-btn">Lihat Semua Lowongan →</button>
+      </div>
+      <div class="ent-deco"></div>
+    </div>
+
+    <!-- LPK -->
+    <div class="ent-card lpk" id="lpk">
+      <div class="ent-inner">
+        <div class="ent-badge">🎓 LPK Resmi Kemnaker</div>
+        <span class="ent-icon">📚</span>
+        <div class="ent-title">Lembaga Pelatihan Kerja</div>
+        <div class="ent-sub">Pelatihan Bahasa, Keterampilan &amp; Sertifikasi BNSP</div>
+        <p class="ent-desc">LPK kami mempersiapkan calon TKI dengan pelatihan bahasa asing, keterampilan teknis, dan sertifikasi kompetensi agar siap bersaing di pasar kerja internasional.</p>
+        <p class="ent-desc-en">Our LPK prepares prospective workers with foreign language training, technical skills, and competency certifications to compete in the global job market.</p>
+        <div class="ent-feats">
+          <div class="feat"><div class="feat-dot"></div>Pelatihan Bahasa: Jepang, Korea, Arab, Inggris &amp; Mandarin</div>
+          <div class="feat"><div class="feat-dot"></div>Keterampilan Teknis: Caregiver, Las, Hospitality, dll.</div>
+          <div class="feat"><div class="feat-dot"></div>Sertifikasi Kompetensi BNSP Resmi</div>
+          <div class="feat"><div class="feat-dot"></div>Pembekalan Budaya &amp; Orientasi Pra-Keberangkatan</div>
+        </div>
+        <button class="ent-btn">Daftar Program Pelatihan →</button>
+      </div>
+      <div class="ent-deco"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== JOB TYPES ===== -->
+<section class="jobtypes">
+  <div class="section-tag">Jenis Penempatan</div>
+  <div class="section-title">Formal &amp; Informal — Semua Ada di Sini</div>
+  <div class="section-sub">Kami menangani dua jalur penempatan tenaga kerja luar negeri secara resmi dan terstandarisasi.</div>
+  <div class="jt-grid">
+    <div class="jt-card formal">
+      <div class="jt-top">
+        <span class="jt-icon">🏭</span>
+        <div>
+          <div class="jt-label">Sektor Formal</div>
+          <div class="jt-title">Penempatan Formal</div>
+        </div>
+      </div>
+      <p class="jt-desc">Bekerja di perusahaan dengan kontrak kerja resmi, jaminan sosial, dan perlindungan hukum penuh. Cocok untuk yang ingin karier jangka panjang di luar negeri.</p>
+      <div class="jt-examples">
+        <span class="jt-tag">🏭 Manufaktur</span>
+        <span class="jt-tag">🏗️ Konstruksi</span>
+        <span class="jt-tag">🏨 Perhotelan</span>
+        <span class="jt-tag">🧑‍⚕️ Perawat</span>
+        <span class="jt-tag">🚢 Pelaut</span>
+        <span class="jt-tag">🌾 Pertanian</span>
+      </div>
+      <div class="jt-countries">
+        <div class="jt-countries-label">Negara Tujuan Utama</div>
+        <div class="jt-flags">🇯🇵 🇰🇷 🇹🇼 🇩🇪 🇦🇺 🇲🇾</div>
+      </div>
+    </div>
+    <div class="jt-card informal">
+      <div class="jt-top">
+        <span class="jt-icon">🏠</span>
+        <div>
+          <div class="jt-label">Sektor Informal</div>
+          <div class="jt-title">Penempatan Informal</div>
+        </div>
+      </div>
+      <p class="jt-desc">Bekerja di sektor rumah tangga dan perawatan perorangan. Proses lebih cepat dengan kontrak kerja yang tetap terlindungi dan terstandarisasi oleh pemerintah.</p>
+      <div class="jt-examples">
+        <span class="jt-tag">🧑‍🦳 Caregiver</span>
+        <span class="jt-tag">🏠 Asisten Rumah Tangga</span>
+        <span class="jt-tag">👶 Baby Sitter</span>
+        <span class="jt-tag">🍳 Juru Masak</span>
+      </div>
+      <div class="jt-countries">
+        <div class="jt-countries-label">Negara Tujuan Utama</div>
+        <div class="jt-flags">🇸🇦 🇦🇪 🇰🇼 🇭🇰 🇸🇬 🇰🇷</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LOWONGAN TERBARU ===== -->
+<section class="lowongan" id="lowongan">
+  <div class="low-header">
+    <div>
+      <div class="section-tag">Job Portal</div>
+      <div class="section-title">Lowongan Terbaru</div>
+    </div>
+    <button class="view-all">Lihat Semua Lowongan →</button>
+  </div>
+  <div class="low-grid">
+    <div class="low-card">
+      <div class="low-card-top">
+        <div class="low-flag-country"><span class="low-flag">🇯🇵</span> Jepang</div>
+        <span class="low-type f">Formal</span>
+      </div>
+      <div class="low-job">Operator Produksi Otomotif</div>
+      <div class="low-company">Toyota Aichi Plant — Aichi Prefecture</div>
+      <div class="low-details">
+        <span class="low-det">⏱ 3 Tahun</span>
+        <span class="low-det">👥 20 Orang</span>
+        <span class="low-det">🎓 SMA/SMK</span>
+      </div>
+      <div class="low-salary">¥180,000/bln <button class="low-apply">Lamar</button></div>
+    </div>
+    <div class="low-card">
+      <div class="low-card-top">
+        <div class="low-flag-country"><span class="low-flag">🇰🇷</span> Korea</div>
+        <span class="low-type i">Informal</span>
+      </div>
+      <div class="low-job">Caregiver Lansia</div>
+      <div class="low-company">Yayasan Perawatan Senior — Seoul</div>
+      <div class="low-details">
+        <span class="low-det">⏱ 2 Tahun</span>
+        <span class="low-det">👥 10 Orang</span>
+        <span class="low-det">🎓 SMA+Sertifikat</span>
+      </div>
+      <div class="low-salary">₩2.500.000/bln <button class="low-apply">Lamar</button></div>
+    </div>
+    <div class="low-card">
+      <div class="low-card-top">
+        <div class="low-flag-country"><span class="low-flag">🇹🇼</span> Taiwan</div>
+        <span class="low-type f">Formal</span>
+      </div>
+      <div class="low-job">Perawat Rumah Sakit</div>
+      <div class="low-company">Chang Gung Hospital — Taipei</div>
+      <div class="low-details">
+        <span class="low-det">⏱ 3 Tahun</span>
+        <span class="low-det">👥 5 Orang</span>
+        <span class="low-det">🎓 D3 Keperawatan</span>
+      </div>
+      <div class="low-salary">NT$40,000/bln <button class="low-apply">Lamar</button></div>
+    </div>
+    <div class="low-card">
+      <div class="low-card-top">
+        <div class="low-flag-country"><span class="low-flag">🇸🇦</span> Arab Saudi</div>
+        <span class="low-type i">Informal</span>
+      </div>
+      <div class="low-job">Asisten Rumah Tangga</div>
+      <div class="low-company">Penempatan Riyadh — Arab Saudi</div>
+      <div class="low-details">
+        <span class="low-det">⏱ 2 Tahun</span>
+        <span class="low-det">👥 8 Orang</span>
+        <span class="low-det">🎓 SMP+</span>
+      </div>
+      <div class="low-salary">SAR 800/bln <button class="low-apply">Lamar</button></div>
+    </div>
+    <div class="low-card">
+      <div class="low-card-top">
+        <div class="low-flag-country"><span class="low-flag">🇦🇪</span> UAE</div>
+        <span class="low-type f">Formal</span>
+      </div>
+      <div class="low-job">Teknisi Bangunan</div>
+      <div class="low-company">Al Habtoor Construction — Dubai</div>
+      <div class="low-details">
+        <span class="low-det">⏱ 2 Tahun</span>
+        <span class="low-det">👥 15 Orang</span>
+        <span class="low-det">🎓 SMK Bangunan</span>
+      </div>
+      <div class="low-salary">AED 2,000/bln <button class="low-apply">Lamar</button></div>
+    </div>
+    <div class="low-card">
+      <div class="low-card-top">
+        <div class="low-flag-country"><span class="low-flag">🇲🇾</span> Malaysia</div>
+        <span class="low-type f">Formal</span>
+      </div>
+      <div class="low-job">Staff Hotel &amp; Hospitality</div>
+      <div class="low-company">Genting Highlands Resort — KL</div>
+      <div class="low-details">
+        <span class="low-det">⏱ 2 Tahun</span>
+        <span class="low-det">👥 12 Orang</span>
+        <span class="low-det">🎓 SMA/SMK</span>
+      </div>
+      <div class="low-salary">RM 2,200/bln <button class="low-apply">Lamar</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FLOW ===== -->
+<section class="flow">
+  <div class="section-tag">Alur Proses</div>
+  <div class="section-title">Dari Daftar Hingga Berangkat</div>
+  <div class="section-sub">Proses kami transparan, terstruktur, dan didampingi dari awal hingga akhir.</div>
+  <div class="flow-steps">
+    <div class="step">
+      <div class="step-num">📋</div>
+      <div class="step-label">Daftar &amp; Seleksi</div>
+      <div class="step-desc">Isi formulir &amp; ikuti seleksi awal</div>
+    </div>
+    <div class="step">
+      <div class="step-num">📚</div>
+      <div class="step-label">Pelatihan LPK</div>
+      <div class="step-desc">Bahasa, skill &amp; pembekalan budaya</div>
+    </div>
+    <div class="step">
+      <div class="step-num">🏅</div>
+      <div class="step-label">Sertifikasi</div>
+      <div class="step-desc">Uji kompetensi &amp; sertifikat BNSP</div>
+    </div>
+    <div class="step">
+      <div class="step-num">🤝</div>
+      <div class="step-label">Matching Lowongan</div>
+      <div class="step-desc">Cocokkan profil ke job order PT</div>
+    </div>
+    <div class="step">
+      <div class="step-num">📄</div>
+      <div class="step-label">Urus Dokumen</div>
+      <div class="step-desc">Visa, kontrak &amp; asuransi TKI</div>
+    </div>
+    <div class="step">
+      <div class="step-num">✈️</div>
+      <div class="step-label">Berangkat!</div>
+      <div class="step-desc">Keberangkatan &amp; monitoring aktif</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section">
+  <h2>Siap Bekerja ke Luar Negeri?</h2>
+  <p>Daftar sekarang dan mulai perjalanan karier globalmu bersama kami.</p>
+  <p class="en">Register now and start your global career journey with us.</p>
+  <div class="cta-btns">
+    <button class="btn-prim">Lihat Lowongan Sekarang →</button>
+    <button class="btn-sec">Daftar Pelatihan LPK</button>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="kontak">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <div class="logo">
+        <div class="logo-icon">P</div>
+        <div class="logo-text">
+          Prakasih Sejahtera Hub
+          <span>Global Workforce Platform</span>
+        </div>
+      </div>
+      <p>Platform penempatan tenaga kerja luar negeri &amp; pelatihan resmi untuk Indonesia yang lebih sejahtera.</p>
+    </div>
+    <div class="foot-col">
+      <h4>PT Penempatan</h4>
+      <a href="#">Lowongan Formal</a>
+      <a href="#">Lowongan Informal</a>
+      <a href="#">Negara Tujuan</a>
+      <a href="#">Cek Status Lamaran</a>
+    </div>
+    <div class="foot-col">
+      <h4>LPK</h4>
+      <a href="#">Program Pelatihan</a>
+      <a href="#">Sertifikasi BNSP</a>
+      <a href="#">Jadwal Kelas</a>
+      <a href="#">Biaya Pelatihan</a>
+    </div>
+    <div class="foot-col">
+      <h4>Informasi</h4>
+      <a href="#">Tentang Kami</a>
+      <a href="#">FAQ TKI</a>
+      <a href="#">Kontak &amp; Lokasi</a>
+      <a href="#">Kebijakan Privasi</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2025 Prakasih Sejahtera Hub. All rights reserved.</span>
+    <span>Terdaftar Resmi Kemnaker RI — PPTKIS Berlisensi</span>
+  </div>
+</footer>
+
+</body>
+</html>
